@@ -32,7 +32,7 @@ typedef struct{
 
 typedef struct{
     ProofStep* steps;
-    size_t lenght;
+    size_t length;
 }MerkleProof;
 
 /*

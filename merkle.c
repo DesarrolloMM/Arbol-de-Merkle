@@ -262,7 +262,7 @@ MerkleProof* merkleTreeProof(MerkleTree* tree, size_t index){
         return NULL;
     }
 
-    proof->lenght = tree->height;
+    proof->length = tree->height;
     proof->steps = (ProofStep*) malloc(tree->height * sizeof(ProofStep));
     if (tree->height > 0 && !proof->steps)
     {
