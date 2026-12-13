@@ -58,6 +58,40 @@ int main(){
     bool testFourdOdd = (proofOutOfBounds == NULL);
     printTestResult("Retorno NULL para índice fuera de rango", testFourdOdd);
 
+    /*
+    @brief Pruebas de verificación de Merkle (verify_proof)
+    */
+    char* rootVerify = merkleTreeRoot(treeEven);
+    MerkleProof* proofT1 = merkleTreeProof(treeEven, 0); // Prueba para "T1"
+    MerkleProof* proofT2 = merkleTreeProof(treeEven, 1); // Prueba para "T2"
+    char* hashT1 = hashData("T1");
+    char* hashT2 = hashData("T2");
+
+    // 1. Caso positivo: hoja real ("T1") con su prueba y raíz correctas
+    bool testVerifyOk = verify_proof(hashT1, proofT1, rootVerify);
+    printTestResult("Verificacion valida para T1", testVerifyOk);
+
+    // 2. Caso negativo: hoja distinta ("T2") usando la prueba de "T1"
+    bool testVerifyWrongLeaf = !verify_proof(hashT2, proofT1, rootVerify);
+    printTestResult("Rechazo de hoja incorrecta con prueba de T1", testVerifyWrongLeaf);
+
+    // 3. Caso negativo: raíz alterada
+    bool testVerifyWrongRoot = !verify_proof(hashT1, proofT1, "0000000000000000");
+    printTestResult("Rechazo de raiz adulterada", testVerifyWrongRoot);
+
+    // 4. Caso borde: punteros NULL
+    bool testVerifyNull = !verify_proof(NULL, proofT1, rootVerify) &&
+                          !verify_proof(hashT1, NULL, rootVerify) &&
+                          !verify_proof(hashT1, proofT1, NULL);
+    printTestResult("Rechazo de punteros NULL en verify_proof", testVerifyNull);
+
+    // Liberar la memoria usada en estas pruebas
+    free(rootVerify);
+    free(hashT1);
+    free(hashT2);
+    merkle_proof_free(proofT1);
+    merkle_proof_free(proofT2);
+
     merkle_tree_free(treeEven);
     merkle_tree_free(treeOdd);
     merkle_tree_free(treeEmpty);
