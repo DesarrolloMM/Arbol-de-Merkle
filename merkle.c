@@ -308,5 +308,52 @@ MerkleProof* merkleTreeProof(MerkleTree* tree, size_t index){
     return proof;
 }
 
+/* Modulo B*/
 
+bool verify_proof(const char* leaf_hash, MerkleProof* proof, const char* root) {
+    if (leaf_hash == NULL || proof == NULL || root == NULL) {
+        return false;
+    }
 
+    char* current = malloc(strlen(leaf_hash) + 1);
+    if (current == NULL) {
+        return false;
+    }
+    strcpy(current, leaf_hash);
+
+    for (size_t i = 0; i < proof->length; i++) {
+        const char* sibling = proof->steps[i].hash;
+        if (sibling == NULL) {
+            free(current);
+            return false;
+        }
+
+        char* combined = malloc(strlen(current) + strlen(sibling) + 1);
+        if (combined == NULL) {
+            free(current);
+            return false;
+        }
+
+        if (proof->steps[i].is_left) {
+            strcpy(combined, sibling);
+            strcat(combined, current);
+        } else {
+            strcpy(combined, current);
+            strcat(combined, sibling);
+        }
+
+        char* next_hash = hashData(combined);
+        free(combined);
+        free(current);
+
+        if (next_hash == NULL) {
+            return false;
+        }
+        current = next_hash;
+    }
+
+    bool is_valid = (strcmp(current, root) == 0);
+    free(current);
+
+    return is_valid;
+}
