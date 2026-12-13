@@ -46,7 +46,7 @@ int main(){
     MerkleTree * treeEmpty = createMerkleTree(NULL, 0);
     char* rootEmpty =  merkleTreeRoot(treeEmpty);
 
-    bool testThreeValid = (treeEmpty != NULL) && (rootEmpty != NULL) && (strcmp(rootEmpty, 0000000000000000) == 0);
+    bool testThreeValid = (treeEmpty != NULL) && (rootEmpty != NULL) && (strcmp(rootEmpty, "0000000000000000") == 0);
     printTestResult("Caso borde: lista vacía", testThreeValid);
     free(treeEmpty);
 
