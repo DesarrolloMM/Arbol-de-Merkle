@@ -44,4 +44,6 @@ MerkleTree* createMerkleTree(char** data, size_t count);
 char* merkleTreeRoot(MerkleTree* tree);
 MerkleProof* merkleTreeProof(MerkleTree* tree, size_t index);
 
+bool verify_proof(const char* leaf_hash, MerkleProof* proof, const char* root);
+
 #endif
