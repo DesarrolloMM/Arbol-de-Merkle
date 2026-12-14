@@ -11,7 +11,7 @@ Responsabilidades:
     David Dominguez: Verificación y memoria.
 
 Desiciones de diseño:
-    Representación por niveles (MerkleNode***): El arbol almacena una matrpiz dinámica por nivel (levels contiene las hojas y levels[height] la raíz).
+    Representación por niveles (MerkleNode***): El arbol almacena una matríz dinámica por nivel (levels contiene las hojas y levels[height] la raíz).
     La función merkleTreeProof accede de forma directa al nodo hermano en cualquier nivel.
 
     Manejo de nodos duplicados (casos impares): Cuando un nivel contiene nodos impares, se duplica el último nodo para evitar la liberación doble de memoria.
