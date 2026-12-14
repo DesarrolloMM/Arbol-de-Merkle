@@ -29,10 +29,21 @@ Desiciones de diseño:
         Horas utilizadas: 5
 
         verify_proof:Procesa secuencialmente los h pasos de la prueba recalculando el hash concatenado en cada nivel.
-        Horas utilizadas
+        Horas utilizadas: 
 
         merkle_tree_free: Libera de forma recursiva cada uno de los 2n - 1 nodos creados de forma limpia.
-        Horas utilizadas
+        Horas utilizadas: 
 
+Dificultades Encontradas y Soluciones:
+    Dificultad 1: Fugas de memoria al concatenar hashes intermedios. Solución: En cada iteración ascendente de la prueba, se liberaron explícitamente los buffers tras calcular el nivel superior.
 
+    Dificultad 2: Preservación de la dirección de concatenación (Izquierda/Derecha).
+    Solución: Se incluyó el atributo "isLeft" en "ProofStep". Si "isLeft == 1", el hermano precede al hash actual , manteniendo la sensibilidad al orden exigida por el hashing.
+    
+Resumen de Pruebas Unitarias:
+    Se ejecutaron pruebas unitarias verificadas bajo "valgrind" sin registrar alertas de compilación ni fugas de memoria: 
+        Árbol Par: Construcción correcta y raíz hash coincidente.
+        Árbol Impar: Verificación de duplicación de nodos en nivel 0 y prueba de inclusión generada correctamente para la hoja aislada.
+        Caso Borde Vacío: Retorno de raíz nula "0000000000000000".
+        Verificación Negativa: Confirmación de que una prueba de inclusión para T1 es rechazada si se evalúa con la hoja de T2.
 
