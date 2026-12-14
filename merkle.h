@@ -6,7 +6,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-
 /*
 @brief Estructura sugerida en el enunciado
 */
