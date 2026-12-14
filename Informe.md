@@ -9,14 +9,16 @@ Declaración de uso de IA:
 
 
 Desiciones de diseño:
+
     Representación por niveles (MerkleNode***): El arbol almacena una matríz dinámica por nivel (levels contiene las hojas y levels[height] la raíz).
     La función merkleTreeProof accede de forma directa al nodo hermano en cualquier nivel.
 
     Manejo de nodos duplicados (casos impares): cuando un nivel tiene una cantidad impar de nodos, se duplica el último, como exige el enunciado. La copia es un nodo nuevo con el mismo hash (no se reutiliza el puntero), para evitar una doble liberación de memoria.
-    
+
     Copia de hashes: merkleTreeRoot y merkleTreeProof retornan copias independientes (implementación de malloc) de los datos requeridos. Otorga la responsabilidad de liberación al llamador y previene la corrupción o liberación accidental de la memoria interna del arbol
 
     Resonsabilidad de funciones y complejidad temporal:
+    
         createMerkleTree: Para n hojas, el árbol binario contiene un total de 2n - 1 nodos. Construir el árbol nivel por nivel procesa cada nodo exactamente una vez.
         Horas utilizadas: 7
     
@@ -33,6 +35,7 @@ Desiciones de diseño:
         Horas utilizadas: 
 
 Dificultades Encontradas y Soluciones:
+
     Dificultad 1: Fugas de memoria al concatenar hashes intermedios. Solución: En cada iteración ascendente de la prueba, se liberaron explícitamente los buffers tras calcular el nivel superior.
 
     Dificultad 2: Preservación de la dirección de concatenación (Izquierda/Derecha).
