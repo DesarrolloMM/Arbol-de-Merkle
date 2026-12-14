@@ -1,21 +1,19 @@
-Declaración de uso de IA:
-Se utilizo IA para la generación de código de ejemplo, corrección de errores,
-sugerencias de funciones auxiliares, explicaciones de algoritmos para la construcción del 
-arbol de Merkle, ejecución de pruebas y verificación de fugas de memoria.
-
-
 Integrantes: Matias Maranzana y David Dominguez
-
 Responsabilidades:
     Matias Maranzana: Modelo de datos y contrucción 
     David Dominguez: Verificación y memoria.
+
+Declaración de uso de IA:
+    Usamos IA (Claude y Copilot) como ayuda para revisar el código, encontrar errores, explicarnos cómo se construye el árbol de Merkle, sugerir funciones y pruebas.
+    Para verificar lo que nos dio, compilamos en nuestra computadora con las flags que pide el TP, corrimos las pruebas con make test y revisamos la memoria con make valgrind. Las 11 pruebas pasaron y valgrind no mostró fugas ni errores.
+
 
 Desiciones de diseño:
     Representación por niveles (MerkleNode***): El arbol almacena una matríz dinámica por nivel (levels contiene las hojas y levels[height] la raíz).
     La función merkleTreeProof accede de forma directa al nodo hermano en cualquier nivel.
 
-    Manejo de nodos duplicados (casos impares): Cuando un nivel contiene nodos impares, se duplica el último nodo para evitar la liberación doble de memoria.
-
+    Manejo de nodos duplicados (casos impares): cuando un nivel tiene una cantidad impar de nodos, se duplica el último, como exige el enunciado. La copia es un nodo nuevo con el mismo hash (no se reutiliza el puntero), para evitar una doble liberación de memoria.
+    
     Copia de hashes: merkleTreeRoot y merkleTreeProof retornan copias independientes (implementación de malloc) de los datos requeridos. Otorga la responsabilidad de liberación al llamador y previene la corrupción o liberación accidental de la memoria interna del arbol
 
     Resonsabilidad de funciones y complejidad temporal:
