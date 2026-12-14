@@ -46,9 +46,9 @@ int main(){
     MerkleTree * treeEmpty = createMerkleTree(NULL, 0);
     char* rootEmpty =  merkleTreeRoot(treeEmpty);
 
-    bool testThreeValid = (treeEmpty != NULL) && (rootEmpty != NULL) && (strcmp(rootEmpty, 0000000000000000) == 0);
+    bool testThreeValid = (treeEmpty != NULL) && (rootEmpty != NULL) && (strcmp(rootEmpty, "0000000000000000") == 0);
     printTestResult("Caso borde: lista vacía", testThreeValid);
-    free(treeEmpty);
+    free(rootEmpty);
 
     MerkleTree * treeInvalid = createMerkleTree(NULL, 5);
     bool testFourValid = (treeInvalid == NULL);
@@ -58,9 +58,12 @@ int main(){
     bool testFourdOdd = (proofOutOfBounds == NULL);
     printTestResult("Retorno NULL para índice fuera de rango", testFourdOdd);
 
+    //Modulo B
+
     /*
     @brief Pruebas de verificación de Merkle (verify_proof)
     */
+   
     char* rootVerify = merkleTreeRoot(treeEven);
     MerkleProof* proofT1 = merkleTreeProof(treeEven, 0); // Prueba para "T1"
     MerkleProof* proofT2 = merkleTreeProof(treeEven, 1); // Prueba para "T2"

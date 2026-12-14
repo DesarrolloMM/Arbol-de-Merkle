@@ -45,5 +45,8 @@ char* merkleTreeRoot(MerkleTree* tree);
 MerkleProof* merkleTreeProof(MerkleTree* tree, size_t index);
 
 bool verify_proof(const char* leaf_hash, MerkleProof* proof, const char* root);
+void merkle_tree_free(MerkleTree* tree);
+void merkle_proof_free(MerkleProof* proof);
 
 #endif
+

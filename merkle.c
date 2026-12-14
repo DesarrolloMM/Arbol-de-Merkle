@@ -357,3 +357,60 @@ bool verify_proof(const char* leaf_hash, MerkleProof* proof, const char* root) {
 
     return is_valid;
 }
+
+// Función auxiliar privada para liberar nodos en post-orden
+static void free_nodes_recursive(MerkleNode* node) {
+    if (node == NULL) {
+        return;
+    }
+
+    free_nodes_recursive(node->left);
+    free_nodes_recursive(node->right);
+
+    free(node->hash);
+    free(node);
+}
+
+void merkle_tree_free(MerkleTree* tree) {
+    if (tree == NULL) {
+        return;
+    }
+
+    // 1. Liberar todos los nodos del árbol y sus strings hash
+    free_nodes_recursive(tree->root);
+
+    // 2. Liberar el arreglo de copias de hashes de hojas
+    if (tree->leaves != NULL) {
+        for (size_t i = 0; i < tree->num_leaves; i++) {
+            free(tree->leaves[i]);
+        }
+        free(tree->leaves);
+    }
+
+    // 3. Liberar la matriz de niveles (solo los contenedores de punteros, NO los nodos)
+    if (tree->levels != NULL) {
+        for (size_t i = 0; i <= tree->height; i++) {
+            free(tree->levels[i]);
+        }
+        free(tree->levels);
+    }
+
+    // 4. Liberar la estructura principal del árbol
+    free(tree);
+}
+
+void merkle_proof_free(MerkleProof* proof) {
+    if (proof == NULL) {
+        return;
+    }
+
+    if (proof->steps != NULL) {
+        for (size_t i = 0; i < proof->length; i++) {
+            free(proof->steps[i].hash);
+        }
+        free(proof->steps);
+    }
+
+    free(proof);
+}
+
